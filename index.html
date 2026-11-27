@@ -261,6 +261,11 @@
   .contact-row a{text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:color .18s}
   .contact-row a:hover{color:var(--accent)}
   .contact-row svg{width:13px;height:13px;opacity:.65}
+  .contact-row a.wa-link{color:#1EA952;font-weight:600}
+  .contact-row a.wa-link svg{width:14px;height:14px;opacity:1}
+  .contact-row a.wa-link:hover{color:#128C7E}
+  .btn-wa svg{width:17px;height:17px}
+  .btn-wa:hover{background:#1EA952;border-color:#1EA952;color:#fff}
 
   /* metrics panel */
   .panel{
@@ -301,19 +306,24 @@
   }
   .tools .lbl{transition:color .25s ease}
   .tools:hover .lbl{color:var(--accent)}
-  .tools .wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
-  .tools .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
-  .tools ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-  .tools li{
-    font-family:var(--mono);font-size:12px;color:var(--ink-2);
-    border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;
-    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+  .tools .wrap{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px}
+  .tools .lbl{
+    font-family:var(--mono);font-size:14px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--ink);font-weight:700;line-height:1.2;
   }
-  .tools li:hover{
+  .tools ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+  .tools li{
+    font-family:var(--mono);font-size:14.5px;color:var(--ink-2);
+    border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 15px;
+    transition:background .3s ease,color .3s ease,border-color .3s ease,transform .3s ease,box-shadow .3s ease;
+  }
+  .tools li:hover,
+  .tools li.lit{
     background:var(--accent-soft);border-color:#BFE3A8;color:var(--accent);
     transform:translateY(-2px);box-shadow:0 6px 14px -8px rgba(7,94,84,.4);
   }
   @media(hover:none){ .tools li:hover{transform:none} }
+  @media(prefers-reduced-motion:reduce){ .tools li{transition:none} .tools li.lit{transform:none} }
 
   /* ---------- ABOUT ---------- */
   .about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
@@ -553,7 +563,7 @@
   <div class="wrap nav">
     <a href="#top" class="brand" aria-label="Vimal Gondaliya — home">
       <span class="mark">VG</span>
-      <span>Vimal Gondaliya<span class="sub">Data Analytics</span></span>
+      <span>Vimal Gondaliya<span class="sub">Data Analytics | Data Science | Business Analyst</span></span>
     </a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navlinks">
       <span></span><span></span><span></span>
@@ -598,7 +608,7 @@
           <span class="status"><i></i>Open to senior analytics roles</span>
           <h1>
             Vimal Gondaliya
-            <span class="thin">Deputy Manager, Data Analytics &nbsp;·&nbsp; Business Intelligence &amp; Data Science</span>
+            <span class="thin">Deputy Manager-Data Analytics &nbsp;|&nbsp; Business Intelligence &amp; Data Science</span>
           </h1>
           <p class="lede">
             <strong data-exp="plus">10+ years</strong> across banking and BPO operations — currently Deputy Manager, Data Analytics at Lendingkart.
@@ -632,8 +642,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
               vimal_go@yahoo.com
             </a>
-            <a href="tel:+919313542750">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="https://wa.me/919313542750?text=Hi%20Vimal%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" class="wa-link" aria-label="Message Vimal on WhatsApp at +91 93135 42750">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
               +91 93135 42750
             </a>
             <span style="display:inline-flex;align-items:center;gap:7px">
@@ -651,7 +661,7 @@
           <div class="metrics">
             <div class="metric">
               <div class="val"><span data-exp="years" class="num">10</span><span>yrs</span></div>
-              <div class="lab">In analytics &amp; reporting</div>
+              <div class="lab">Excel, SQL, Python, Pipelines, dashboards &amp; models</div>
             </div>
             <div class="metric">
               <div class="val">5</div>
@@ -702,17 +712,20 @@
           <p class="eyebrow">About</p>
           <h2 class="section-title">Analytics that ends in a decision, not a spreadsheet.</h2>
           <p style="margin-top:22px">
-            I started in workforce management at ttec, building the Excel models that told an operations floor how the day was really going.
-            <span data-exp="long">10 years 6 months</span> later, the question is the same — <em>what is happening, and what should we do about it?</em> — only now it's answered
-            with SQL, Python and Power BI on datasets measured in crores of rows.
+            I joined ttec in 2016 on the real-time workforce desk. My day was pivot tables, VLOOKUP formulas and
+            getting the morning reports out before the floor opened. That job taught me the thing I still work by:
+            a number nobody trusts is worse than no number at all.
           </p>
           <p>
-            My work sits close to the business. I clean and model the data, automate the reporting so nobody rebuilds the same sheet on Monday,
-            and then sit with stakeholders to turn the output into a pricing, retention or marketing call. Alongside that, I've shipped five
-            machine-learning projects end to end — from feature selection and regularisation through to the recommendation a business team acted on.
+            At Lendingkart I've spent seven years on the other side of it — cleaning loan and customer data that arrives messy,
+            writing the SQL that pulls it, and building Power BI dashboards people actually open on a Monday. A lot of the work is
+            removing work: reports that used to be rebuilt by hand now publish themselves into Google Sheets, and a Python job
+            emails the alert when a metric moves.
           </p>
           <p>
-            I also mentor analysts on process and quality, because a dashboard is only as trustworthy as the pipeline behind it.
+            Outside the day job I've finished five machine-learning projects end to end, mostly because I wanted to be able to defend
+            a model in front of a business team, not just fit one. I also mentor the analysts around me, usually on the unglamorous
+            part: pipelines and data quality.
           </p>
         </div>
         <div class="reveal">
@@ -988,9 +1001,9 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
             vimal_go@yahoo.com
           </a>
-          <a class="btn btn-ghost" href="tel:+919313542750">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            +91 93135 42750
+          <a class="btn btn-ghost btn-wa" href="https://wa.me/919313542750?text=Hi%20Vimal%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp · +91 93135 42750
           </a>
           <a class="btn btn-ghost" href="Vimal_Gondaliya_Resume.pdf" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download resume
@@ -1000,6 +1013,7 @@
           <a href="https://www.linkedin.com/in/vimal-gondaliya/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a href="https://github.com/Vimal-Gondaliya" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="mailto:vimal_go@yahoo.com">vimal_go@yahoo.com</a>
+          <a href="tel:+919313542750">Call +91 93135 42750</a>
           <span>Ahmedabad, India</span>
         </div>
       </div>
@@ -1090,6 +1104,37 @@
     });
   } else {
     items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- daily toolkit: cycle the highlight across the chips ---------- */
+  var strip = document.querySelector('.tools');
+  var chips = strip ? Array.prototype.slice.call(strip.querySelectorAll('li')) : [];
+  var chipTimer = null, chipIndex = 0;
+
+  function clearChips() {
+    chips.forEach(function (c) { c.classList.remove('lit'); });
+  }
+  function stepChips() {
+    clearChips();
+    chips[chipIndex].classList.add('lit');
+    chipIndex = (chipIndex + 1) % chips.length;
+  }
+  function startChips() {
+    if (chipTimer || !chips.length) return;
+    chipTimer = window.setInterval(stepChips, 1200);
+  }
+  function stopChips() {
+    window.clearInterval(chipTimer);
+    chipTimer = null;
+    clearChips();
+  }
+
+  if (chips.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    startChips();
+    strip.addEventListener('mouseenter', stopChips);
+    strip.addEventListener('mouseleave', startChips);
+    strip.addEventListener('focusin', stopChips);
+    strip.addEventListener('focusout', startChips);
   }
 })();
 </script>
